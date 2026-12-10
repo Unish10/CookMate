@@ -1,4 +1,4 @@
-import 'package:cookmate_flutter/pages/flashscreen_page.dart';
+import 'package:cookmate_flutter/pages/splashscreen_page.dart';
 
 import 'package:material_ui/material_ui.dart';
 
