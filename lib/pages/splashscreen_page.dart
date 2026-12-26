@@ -11,19 +11,20 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
-  Timer? _timer;
+  Timer? timer;
 
   @override
   void initState() {
     super.initState();
 
-    _timer = Timer(const Duration(seconds: 2), _openOnboarding);
+    timer = Timer(const Duration(seconds: 2), openOnboarding);
   }
 
-  void _openOnboarding() {
+  void openOnboarding() {
     if (!mounted) return;
 
-    _timer?.cancel();
+    timer?.cancel();
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (context) => const OnboardingPage()),
@@ -32,98 +33,31 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   void dispose() {
-    _timer?.cancel();
+    timer?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Colors.grey.shade100, Colors.grey.shade50],
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: openOnboarding,
+        child: Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Colors.grey.shade100, Colors.grey.shade50],
+            ),
           ),
-        ),
-        child: SafeArea(
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: _openOnboarding,
+          child: SafeArea(
             child: Column(
               children: [
-                const SizedBox(height: 30),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: const Text(
-                    "KITCHEN STUDIO ONLINE",
-                    style: TextStyle(fontSize: 10),
-                  ),
-                ),
-                const Spacer(),
-                Container(
-                  height: 130,
-                  width: 130,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(35),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Colors.black12,
-                        blurRadius: 30,
-                        offset: Offset(0, 10),
-                      ),
-                    ],
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(35),
-                    child: Padding(
-                      padding: const EdgeInsets.all(2),
-                      child: Image.asset(
-                        'assets/images/cook_mate.png',
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                RichText(
-                  text: TextSpan(
-                    children: [
-                      TextSpan(
-                        text: "Cook",
-                        style: TextStyle(
-                          fontSize: 38,
-                          color: Colors.deepOrange.shade400,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      TextSpan(
-                        text: "Mate",
-                        style: TextStyle(
-                          fontSize: 38,
-                          color: Colors.lightGreen.shade600,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 5),
-                const Text(
-                  "SMART RECIPE BOOK",
-                  style: TextStyle(letterSpacing: 2, color: Colors.black54),
-                ),
-                const Spacer(),
+                const SizedBox(height: 40),
+
+                // Top heading
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 20,
@@ -133,17 +67,128 @@ class _SplashPageState extends State<SplashPage> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(25),
                   ),
-                  child: const Text(
-                    "Warming up the pantry...",
-                    style: TextStyle(fontSize: 12),
+                  child: Text(
+                    "WELCOME TO COOKMATE",
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 2,
+                      color: Colors.deepOrange.shade400,
+                    ),
                   ),
                 ),
-                const SizedBox(height: 20),
-                const Text(
-                  "Tap anywhere to enter kitchen →",
-                  style: TextStyle(color: Colors.black45),
+
+                const Spacer(),
+
+                // CookMate logo
+                Container(
+                  height: 150,
+                  width: 150,
+                  padding: const EdgeInsets.all(5),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(35),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black12,
+                        blurRadius: 25,
+                        offset: Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(30),
+                    child: Image.asset(
+                      "assets/images/cook_mate.png",
+                      fit: BoxFit.cover,
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 30),
+
+                const SizedBox(height: 25),
+
+                // App name
+                RichText(
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: "Cook",
+                        style: TextStyle(
+                          fontSize: 42,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.deepOrange.shade400,
+                        ),
+                      ),
+                      TextSpan(
+                        text: "Mate",
+                        style: TextStyle(
+                          fontSize: 42,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.lightGreen.shade600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                // App tagline
+                const Text(
+                  "SMART RECIPE BOOK",
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Colors.black54,
+                    letterSpacing: 3,
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                // Description
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 35),
+                  child: Text(
+                    "Discover delicious recipes and make cooking easier every day.",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: Colors.black54,
+                      height: 1.5,
+                    ),
+                  ),
+                ),
+
+                const Spacer(),
+
+                // Bottom message
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 25,
+                    vertical: 12,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(25),
+                  ),
+                  child: Text(
+                    "Preparing your kitchen...",
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: Colors.deepOrange.shade400,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                const Text(
+                  "Tap anywhere to get started",
+                  style: TextStyle(fontSize: 13, color: Colors.black54),
+                ),
+
+                const SizedBox(height: 40),
               ],
             ),
           ),
