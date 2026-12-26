@@ -16,17 +16,22 @@ class _OnboardingPageState extends State<OnboardingPage> {
   final List<Map<String, String>> onboardingData = [
     {
       "title": "Discover Recipes",
-      "subtitle": "Browse Veg, Non-Veg, Dessert and Quick Meal recipes easily.",
+      "subtitle": "Explore delicious Veg, Non-Veg, Dessert and Quick Meal recipes all in one place.",
     },
     {
       "title": "Save Favorites",
-      "subtitle":
-          "Keep your favorite recipes in one place and access them anytime.",
+      "subtitle": "Save your favorite recipes and easily find them whenever you want to cook.",
     },
     {
       "title": "AI Assistant",
-      "subtitle": "Get smart recipe suggestions and cooking tips instantly.",
+      "subtitle": "Get smart recipe suggestions and helpful cooking tips with your AI cooking assistant.",
     },
+  ];
+
+  final List<IconData> onboardingIcons = [
+    Icons.restaurant_menu,
+    Icons.favorite,
+    Icons.smart_toy_outlined,
   ];
 
   @override
@@ -38,79 +43,127 @@ class _OnboardingPageState extends State<OnboardingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.grey.shade100,
       body: PageView.builder(
         controller: controller,
+        itemCount: onboardingData.length,
         onPageChanged: (value) {
           setState(() {
             currentIndex = value;
           });
         },
-        itemCount: onboardingData.length,
         itemBuilder: (context, index) {
-          final isLastPage = index == onboardingData.length - 1;
+          final bool isLastPage = index == onboardingData.length - 1;
 
           return SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(24),
               child: Column(
                 children: [
+                  // Skip button
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
-                      onPressed: () => _openLogin(context),
-                      child: const Text("Skip"),
-                    ),
-                  ),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(
-                          Icons.restaurant_menu,
-                          size: 100,
-                          color: Colors.orange,
-                        ),
-                        const SizedBox(height: 40),
-                        Text(
-                          onboardingData[index]["title"]!,
-                          style: const TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
+                      onPressed: () {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const LoginPage(),
                           ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 15),
-                        Text(
-                          onboardingData[index]["subtitle"]!,
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+                        );
+                      },
+                      child: const Text(
+                        "Skip",
+                        style: TextStyle(color: Colors.black54, fontSize: 16),
+                      ),
                     ),
                   ),
+
+                  const Spacer(),
+
+                  // Icon background
+                  Container(
+                    height: 180,
+                    width: 180,
+                    decoration: BoxDecoration(
+                      color: Colors.deepOrange.shade50,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      onboardingIcons[index],
+                      size: 90,
+                      color: Colors.deepOrange.shade400,
+                    ),
+                  ),
+
+                  const SizedBox(height: 40),
+
+                  // Title
+                  Text(
+                    onboardingData[index]["title"]!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  // Description
+                  Text(
+                    onboardingData[index]["subtitle"]!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      color: Colors.black54,
+                      height: 1.5,
+                    ),
+                  ),
+
+                  const Spacer(),
+
+                  // Page indicators
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: List<Widget>.generate(
+                    children: List.generate(
                       onboardingData.length,
                       (dotIndex) => Container(
-                        width: dotIndex == currentIndex ? 20 : 8,
                         height: 8,
+                        width: dotIndex == currentIndex ? 25 : 8,
                         margin: const EdgeInsets.symmetric(horizontal: 4),
                         decoration: BoxDecoration(
                           color: dotIndex == currentIndex
                               ? Colors.deepOrange.shade400
-                              : Colors.black26,
-                          borderRadius: BorderRadius.circular(8),
+                              : Colors.grey.shade400,
+                          borderRadius: BorderRadius.circular(10),
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 20),
+
+                  const SizedBox(height: 30),
+
+                  // Next and Get Started button
                   SizedBox(
                     width: double.infinity,
+                    height: 55,
                     child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.deepOrange.shade400,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                      ),
                       onPressed: () {
                         if (isLastPage) {
-                          _openLogin(context);
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const LoginPage(),
+                            ),
+                          );
                         } else {
                           controller.nextPage(
                             duration: const Duration(milliseconds: 300),
@@ -118,22 +171,24 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           );
                         }
                       },
-                      child: Text(isLastPage ? "Get Started" : "Next"),
+                      child: Text(
+                        isLastPage ? "Get Started" : "Next",
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
                   ),
+
+                  const SizedBox(height: 30),
                 ],
               ),
             ),
           );
         },
       ),
-    );
-  }
-
-  void _openLogin(BuildContext context) {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const LoginPage()),
     );
   }
 }
