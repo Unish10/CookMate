@@ -30,17 +30,24 @@ class _LoginPageState extends State<LoginPage> {
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
-              const SizedBox(height: 10),
+              const SizedBox(height: 15),
 
               Container(
-                height: 80,
-                width: 80,
+                height: 95,
+                width: 95,
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(15),
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 15,
+                      offset: Offset(0, 5),
+                    ),
+                  ],
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(15),
+                  borderRadius: BorderRadius.circular(20),
                   child: Image.asset(
                     "assets/images/cook_mate.png",
                     fit: BoxFit.cover,
@@ -50,30 +57,33 @@ class _LoginPageState extends State<LoginPage> {
 
               const SizedBox(height: 20),
 
-              Text(
-                "COOKMATE KITCHEN",
-                style: TextStyle(
-                  color: Colors.deepOrange.shade400,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1,
-                ),
+              const Text(
+                "Welcome Back!",
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 10),
 
               const Text(
-                "Sign in to save your favorites and keep your recipes in one place.",
+                "Sign in to continue your cooking journey.",
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 15, color: Colors.black54),
               ),
 
-              const SizedBox(height: 25),
+              const SizedBox(height: 30),
 
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(30),
+                  borderRadius: BorderRadius.circular(25),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 15,
+                      offset: Offset(0, 5),
+                    ),
+                  ],
                 ),
                 child: Column(
                   children: [
@@ -123,24 +133,29 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
 
-                    const SizedBox(height: 25),
+                    const SizedBox(height: 30),
 
                     const Align(
                       alignment: Alignment.centerLeft,
-                      child: Text("Email Address"),
+                      child: Text(
+                        "Email Address",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
                     ),
 
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 10),
 
                     TextField(
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
-                      onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                      onTapOutside: (event) {
+                        FocusScope.of(context).unfocus();
+                      },
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Icons.alternate_email),
+                        hintText: "Enter your email",
+                        prefixIcon: const Icon(Icons.email_outlined),
                         filled: true,
                         fillColor: Colors.indigo.shade50,
-                        hintText: "Enter email",
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(20),
                           borderSide: BorderSide.none,
@@ -148,20 +163,26 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
 
-                    const SizedBox(height: 15),
+                    const SizedBox(height: 20),
 
                     const Align(
                       alignment: Alignment.centerLeft,
-                      child: Text("Password"),
+                      child: Text(
+                        "Password",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
                     ),
 
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 10),
 
                     TextField(
                       obscureText: isHidden,
                       textInputAction: TextInputAction.done,
-                      onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                      onTapOutside: (event) {
+                        FocusScope.of(context).unfocus();
+                      },
                       decoration: InputDecoration(
+                        hintText: "Enter your password",
                         prefixIcon: const Icon(Icons.lock_outline),
                         suffixIcon: IconButton(
                           onPressed: () {
@@ -175,7 +196,6 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         filled: true,
                         fillColor: Colors.indigo.shade50,
-                        hintText: "Password",
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(20),
                           borderSide: BorderSide.none,
@@ -183,7 +203,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
 
-                    const SizedBox(height: 25),
+                    const SizedBox(height: 30),
 
                     SizedBox(
                       width: double.infinity,
@@ -208,7 +228,11 @@ class _LoginPageState extends State<LoginPage> {
                         },
                         child: const Text(
                           "Sign In",
-                          style: TextStyle(color: Colors.white, fontSize: 16),
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
@@ -216,7 +240,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: 20),
 
               TextButton(
                 onPressed: () {
@@ -227,7 +251,14 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   );
                 },
-                child: const Text("Continue as guest"),
+                child: Text(
+                  "Continue as Guest",
+                  style: TextStyle(
+                    color: Colors.deepOrange.shade400,
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
             ],
           ),
