@@ -1,4 +1,3 @@
-import 'package:cookmate_flutter/pages/login_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SignupPage extends StatefulWidget {
@@ -31,46 +30,67 @@ class _SignupPageState extends State<SignupPage> {
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
+              const SizedBox(height: 15),
+
+              // CookMate Logo
               Container(
-                height: 80,
-                width: 80,
+                height: 95,
+                width: 95,
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(15),
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 15,
+                      offset: Offset(0, 5),
+                    ),
+                  ],
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(15),
+                  borderRadius: BorderRadius.circular(20),
                   child: Image.asset(
                     "assets/images/cook_mate.png",
                     fit: BoxFit.cover,
                   ),
                 ),
               ),
+
               const SizedBox(height: 20),
 
+              // Heading
               const Text(
-                "Join the Kitchen",
-                style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+                "Join the Kitchen!",
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 10),
 
               const Text(
-                "Create an account to save your favorite recipes.",
+                "Create your account and start your cooking journey.",
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.black54),
+                style: TextStyle(fontSize: 15, color: Colors.black54),
               ),
 
-              const SizedBox(height: 25),
+              const SizedBox(height: 30),
 
+              // Signup Form
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(30),
+                  borderRadius: BorderRadius.circular(25),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 15,
+                      offset: Offset(0, 5),
+                    ),
+                  ],
                 ),
                 child: Column(
                   children: [
+                    // Login and Signup Tabs
                     Container(
                       height: 55,
                       decoration: BoxDecoration(
@@ -82,12 +102,7 @@ class _SignupPageState extends State<SignupPage> {
                           Expanded(
                             child: TextButton(
                               onPressed: () {
-                                Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => const LoginPage(),
-                                  ),
-                                );
+                                Navigator.pop(context);
                               },
                               child: const Text(
                                 "Login",
@@ -99,14 +114,14 @@ class _SignupPageState extends State<SignupPage> {
                             child: Container(
                               margin: const EdgeInsets.all(5),
                               decoration: BoxDecoration(
-                                color: Colors.deepOrange.shade400,
+                                color: Colors.white,
                                 borderRadius: BorderRadius.circular(25),
                               ),
                               child: const Center(
                                 child: Text(
                                   "Sign Up",
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: Colors.deepOrange,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -117,14 +132,27 @@ class _SignupPageState extends State<SignupPage> {
                       ),
                     ),
 
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 30),
+
+                    // Full Name
+                    const Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Full Name",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+
+                    const SizedBox(height: 10),
 
                     TextField(
                       textCapitalization: TextCapitalization.words,
                       textInputAction: TextInputAction.next,
-                      onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                      onTapOutside: (event) {
+                        FocusScope.of(context).unfocus();
+                      },
                       decoration: InputDecoration(
-                        hintText: "Full Name",
+                        hintText: "Enter your full name",
                         prefixIcon: const Icon(Icons.person_outline),
                         filled: true,
                         fillColor: Colors.indigo.shade50,
@@ -135,14 +163,27 @@ class _SignupPageState extends State<SignupPage> {
                       ),
                     ),
 
-                    const SizedBox(height: 15),
+                    const SizedBox(height: 20),
+
+                    // Email
+                    const Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Email Address",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+
+                    const SizedBox(height: 10),
 
                     TextField(
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
-                      onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                      onTapOutside: (event) {
+                        FocusScope.of(context).unfocus();
+                      },
                       decoration: InputDecoration(
-                        hintText: "Email Address",
+                        hintText: "Enter your email",
                         prefixIcon: const Icon(Icons.email_outlined),
                         filled: true,
                         fillColor: Colors.indigo.shade50,
@@ -153,14 +194,27 @@ class _SignupPageState extends State<SignupPage> {
                       ),
                     ),
 
-                    const SizedBox(height: 15),
+                    const SizedBox(height: 20),
+
+                    // Password
+                    const Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Create Password",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+
+                    const SizedBox(height: 10),
 
                     TextField(
                       obscureText: hidePassword,
                       textInputAction: TextInputAction.next,
-                      onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                      onTapOutside: (event) {
+                        FocusScope.of(context).unfocus();
+                      },
                       decoration: InputDecoration(
-                        hintText: "Create Password",
+                        hintText: "Create your password",
                         prefixIcon: const Icon(Icons.lock_outline),
                         suffixIcon: IconButton(
                           onPressed: () {
@@ -183,14 +237,27 @@ class _SignupPageState extends State<SignupPage> {
                       ),
                     ),
 
-                    const SizedBox(height: 15),
+                    const SizedBox(height: 20),
+
+                    // Confirm Password
+                    const Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Confirm Password",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+
+                    const SizedBox(height: 10),
 
                     TextField(
                       obscureText: hideConfirmPassword,
                       textInputAction: TextInputAction.done,
-                      onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                      onTapOutside: (event) {
+                        FocusScope.of(context).unfocus();
+                      },
                       decoration: InputDecoration(
-                        hintText: "Confirm Password",
+                        hintText: "Confirm your password",
                         prefixIcon: const Icon(Icons.lock_reset),
                         suffixIcon: IconButton(
                           onPressed: () {
@@ -213,8 +280,9 @@ class _SignupPageState extends State<SignupPage> {
                       ),
                     ),
 
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 15),
 
+                    // Terms and Conditions
                     CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
                       controlAffinity: ListTileControlAffinity.leading,
@@ -230,8 +298,9 @@ class _SignupPageState extends State<SignupPage> {
                       ),
                     ),
 
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 20),
 
+                    // Create Account Button
                     SizedBox(
                       width: double.infinity,
                       height: 55,
@@ -255,13 +324,19 @@ class _SignupPageState extends State<SignupPage> {
                         },
                         child: const Text(
                           "Create Account",
-                          style: TextStyle(color: Colors.white, fontSize: 16),
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
                   ],
                 ),
               ),
+
+              const SizedBox(height: 25),
             ],
           ),
         ),
